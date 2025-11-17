@@ -1,0 +1,38 @@
+# Pathfinder Vision - Node Configuration Example
+#
+# Copy this file to nodes.yml and configure for your infrastructure
+
+# Hub node: Where Prometheus and Grafana will run
+hub_node:
+  name: "bluefin"
+  ip: "192.168.132.222"
+  role: "database_hub"
+
+# Nodes to monitor
+monitored_nodes:
+  # GPU compute nodes
+  - name: "redfin"
+    ip: "192.168.132.xxx"
+    role: "gpu_compute"
+    gpu: true          # Install nvidia_smi_exporter
+    postgres: false
+
+  - name: "greenfin"
+    ip: "192.168.132.xxx"
+    role: "gpu_compute"
+    gpu: true
+    postgres: false
+
+  # Database hub (monitor itself)
+  - name: "bluefin"
+    ip: "192.168.132.222"
+    role: "database_hub"
+    gpu: false
+    postgres: true     # Install postgres_exporter
+
+  # Add more nodes as needed
+  # - name: "yellowfin"
+  #   ip: "192.168.132.xxx"
+  #   role: "storage"
+  #   gpu: false
+  #   postgres: false
